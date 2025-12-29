@@ -1,5 +1,6 @@
 <?php
 //inclure la connexion a la BDD
+declare(strict_types=1);
 require_once 'db_connexion.php';
 
 //déclaration de variables pour les messages
@@ -17,13 +18,6 @@ $success="";
 </head>
 <body>
   <?php
-  $upload_dir="Assets/Images/Produits/"; //dossier où les images seront stockées
-
-//vérifier l'existence du dossier d'upload
-if (!is_dir($upload_dir)){
-    //tenter de créer le dossier si nécessaire
-    mkdir($upload_dir,0777,true); //créer le dossier avec les permissions appropriées
-}
 
 //fonction pour récupérer les catégories
 function getCategories($bdd)
@@ -44,7 +38,7 @@ try{
     //1.nettoyage des données du formulaire
     $produit_nom=trim(htmlspecialchars($_POST['produit_nom']));
     $produit_description=trim(htmlspecialchars($_POST['produit_description']));
-    $produit_prix=trim(floatval($_POST['produit_prix']));
+    $produit_prix=floatval($_POST['produit_prix']);
     $category_id=intval($_POST['category_id']);
     $reference_nom=trim(htmlspecialchars($_POST['reference_nom']));
 
@@ -124,24 +118,20 @@ if(isset($_FILES['produits_images']) && !empty($_FILES['produits_images']['name'
 $bdd_connexion->commit();
 
 //redirection après succès
-header('location:index.pgp?success=add');
+header('location:index.php?success=add');
 exit();
-} catch (Exception $e){
+} catch (PDOException $e){
     //en cas d'erreur, annuler la transaction
     $bdd_connexion->rollBack();
     echo "<div class='container alert alert-danger mt-3'>Erreur critique (SQL):" . $e->getMessage(). "</div>";
-} catch (PDOException $e){
+} catch (Exception $e){
     //en cas d'erreur de logique (comme l'ID manquant)
     $bdd_connexion->rollBack();
     echo "<div class='container alert alert-danger mt-3'>Erreur de logique:" . $e->getMessage(). "</div>";
 }}
   ?>
 
-<header>
-    <nav>
-<?php require_once "navbar.php"?>
-    </nav>
-</header>
+
 <div class="container w-50 shadow rounded p-3"
     <h1 class="text-warning">Ajouter un produit</h1>
 

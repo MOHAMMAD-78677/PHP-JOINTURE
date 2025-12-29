@@ -89,7 +89,7 @@ $success="";
     <div class="text-muted">Aucune image.</div>
 <?php endif; ?>
 
- <a href="details_produits.php?id_produit=<?= $current_row['produits_id'] ?>" class="btn btn-info mt-3">Détails</a>
+ <a href="details_produits.php?produits_id=<?= $current_row['produits_id'] ?>" class="btn btn-info mt-3">Détails</a>
     </div>
 </div>
 <?php
@@ -132,7 +132,7 @@ if($current_row !== null):
             <div class="text-muted">Aucune image.</div>
         <?php endif; ?>
 
-        <a href="details_produits.php?id_produit=<?= $current_row['produits_id'] ?>" class="btn btn-info mt-3">Détails</a>
+        <a href="details_produits.php?=<?= $current_row['produits_id'] ?>" class="btn btn-info mt-3">Détails</a>
     </div>
 </div>
 <?php endif; ?>
